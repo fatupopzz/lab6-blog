@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Blog</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1> MINI BLOG</h1>
+    <nav>
+      <button id="btn-home">Posts</button>
+      <button id="btn-nuevo">+ Nuevo Post</button>
+    </nav>
+  </header>
+
+  <!-- Vista: listado -->
+  <main id="view-home">
+    <div class="search-bar">
+      <input id="search-input" type="text" placeholder="Buscar posts..." />
+      <button id="btn-search">Buscar</button>
+      <button id="btn-clear">Limpiar</button>
+    </div>
+
+    <div id="state-idle">
+      <p>Presiona "Cargar posts" para cargar posts...duh</p>
+      <button id="btn-load">Cargar posts</button>
+    </div>
+
+    <div id="state-loading" class="hidden">
+      <p>Cargando...</p>
+    </div>
+
+    <div id="state-success" class="hidden">
+      <div id="posts-grid"></div>
+    </div>
+
+    <div id="state-empty" class="hidden">
+      <p>No hay posts...depresion </p>
+    </div>
+
+    <div id="state-error" class="hidden">
+      <p>Algo salió mal... womp womp </p>
+      <button id="btn-retry">Reintentar</button>
+    </div>
+  </main>
+
+  <!-- Vista: formulario -->
+  <main id="view-form" class="hidden">
+    <h2>Nuevo Post</h2>
+
+    <div id="form-idle">
+      <input id="post-title" type="text" placeholder="Título" />
+      <textarea id="post-body" rows="4" placeholder="Contenido..."></textarea>
+      <input id="post-tags" type="text" placeholder="Tags: tech, vida, ideas" />
+      <button id="btn-submit">Publicar</button>
+    </div>
+
+    <div id="form-loading" class="hidden"><p>Publicando...</p></div>
+    <div id="form-success" class="hidden">
+      <p> Post creado :D !</p>
+      <button id="btn-otro">Crear otro</button>
+    </div>
+    <div id="form-error" class="hidden">
+      <p>No se pudo publicar...skill issue</p>
+      <button id="btn-form-retry">Reintentar</button>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
