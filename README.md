@@ -49,8 +49,6 @@ Then go to `http://localhost:8080`.
 
 🌐 [GitHub Pages](https://fatupopzz.github.io/lab6-blog/)
 
-## Screenshots
-
 
 ## Tech
 
